@@ -1,90 +1,61 @@
-import { useState } from 'react';
-import './App.css';
+import { Routes, Route, useLocation } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Sidebar from "./components/Sidebar"; // 🌟 NAYA SIDEBAR IMPORT KIYA
+
+// Import all pages
+import Home from "./pages/Home"; // This is actually your "Tasks" page
+import Dashboard from "./pages/Dashboard"; 
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
+import Profile from "./pages/Profile";
+import LinkedInCallback from './pages/LinkedInCallback';
+import Projects from "./pages/Projects";
+import Activities from "./pages/Activities";
 
 function App() {
-  const [todolist, setTodolist] = useState([]); 
+  // 🌟 MAGIC LOGIC: Find out which page the user is currently on
+  const location = useLocation();
   
-  // 1. Nayi State theme ke liye (By default 'light' rakhenge)
-  const [theme, setTheme] = useState('light');
+  // We don't want to show the Sidebar on these Auth pages
+  const hideSidebarPages = ['/login', '/signup', '/forgot-password', '/reset-password', '/linkedin'];
+  const shouldHideSidebar = hideSidebarPages.includes(location.pathname);
 
-  // 2. Theme badalne ka function
-  const toggleTheme = () => {
-    if (theme === 'light') {
-      setTheme('dark');
-    } else {
-      setTheme('light');
-    }
-  };
-
-  let saveToDoList = (event) => {
-    event.preventDefault();
-    let toname = event.target.toname.value;
-    
-    if (toname.trim() === "") {
-      alert("Please enter a task name before saving.");
-      return; 
-    }
-
-    if(!todolist.includes(toname)){
-      let finalToDoList = [...todolist, toname];
-      setTodolist(finalToDoList);
-    } else {
-      alert("ToDo name Already exists...");
-    }
-  };
-
-  let list = todolist.map((value, index) => {
-    return (
-      <ToDoListItems value={value} key={index} indexNumber={index}
-       todolist={todolist}
-       setTodolist={setTodolist}
-      />
-    )
-  });
-
-  return(
-    /* 3. Sabse bahar wale div par `theme` ki class lagayenge taaki poora page change ho */
-    <div className={`app-container ${theme}`}>
+  return (
+    // 🌟 SaaS Layout: Sidebar Left me (full height), baaki content Right me
+    <div className="flex h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300 overflow-hidden">
       
-      {/* 4. Tera Naya Header */}
-      <header className="app-header">
-        <h2>My Tasks</h2>
-        <button onClick={toggleTheme} className="theme-toggle-btn">
-          {theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode'}
-        </button>
-      </header>
+      {/* 🌟 1. VIP SIDEBAR (Left Side) */}
+      {!shouldHideSidebar && <Sidebar />}
 
-      {/* Baaki tera purana code waisa hi rahega */}
-      <div className="main-content">
-        <h1>ToDoList</h1>
-        <form onSubmit={saveToDoList}>
-          <input type="text" name='toname' /> 
-          <button>Save</button>
-        </form>
+      {/* 🌟 2. MAIN CONTAINER (Right Side: Navbar + Pages) */}
+      <div className="flex flex-col flex-grow w-full overflow-hidden">
+        
+        {/* NAVBAR stays on top of the content area */}
+        {/* Note: Ab Theme aur Logout Sidebar me chale gaye hain, toh Navbar file se unhe hata dena! */}
+        <Navbar />
+
+        {/* ROUTES / PAGES CONTAINER */}
+        <div className="flex-grow w-full overflow-y-auto">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/tasks" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route exact path="/linkedin" element={<LinkedInCallback />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/activities" element={<Activities />} />
+            {/* 👆 YAHAN TAK 👆 */}
+          </Routes>
+        </div>
+        
       </div>
-      <div className='outerDiv'>
-        <ul>
-            {list}
-        </ul>
-      </div>
-      
     </div>
   );
-} 
-export default App;
-
-function ToDoListItems({ value, indexNumber, todolist, setTodolist }) {
-  const [status, setStatus] = useState(false);
-  let deleteRow = () => {
-    let finalData = todolist.filter((v,i)=>i!==indexNumber);
-    setTodolist(finalData);
-  }
-  let checkStatus = () => {
-    setStatus(!status);
-  }
-  return(
-    <li className={(status) ? "complete" : ""} onClick={checkStatus}> 
-      {indexNumber+1}. {value} <span onClick={deleteRow}>&times;</span>
-    </li>
-  )
 }
+
+export default App;

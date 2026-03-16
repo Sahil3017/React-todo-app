@@ -1,74 +1,52 @@
-/* Vite ke default dabbe ko todne ke liye */
-#root {
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  width: 100%;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+.custom-calendar-wrapper .react-calendar__tile--active {
+  background: #6366f1 !important; /* Tailwind Indigo-500 */
+  color: white !important;
+  border-radius: 8px;
 }
 
-/* Theme ka Setup */
-.app-container {
-  min-height: 100vh; 
-  width: 100%;
-  transition: all 0.5s ease; 
+/* Gantt Chart Custom Scrollbar and UI fixes */
+.gantt-container {
+  max-width: 100%;
+  overflow-x: auto;
 }
 
-/* Light Mode ke colors */
-.light {
-  background-color: #f9f9f9;
-  color: #333333;
+/* 🌟 ULTIMATE FIX: Gantt chart ke colored boxes ke andar aur bahar wale text ko hamesha ke liye gayab karne ke liye */
+.gantt-container svg text[class*="barLabel"],
+.gantt-container svg text[class*="bar-label"],
+.gantt-container svg text[class*="barLabelOutside"],
+.gantt-container svg text[class*="bar-label-outside"] {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
 
-/* Dark Mode ke colors */
-.dark {
-  background-color: #1a1a1a;
-  color: #ffffff;
+/* Tooltip ko thoda sundar banane ke liye (Wildcard use karke) */
+div[class*="tooltip"] {
+  border-radius: 12px !important;
+  font-weight: bold !important;
 }
 
-/* Header ki styling */
-.app-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 30px;
-  background-color: inherit; 
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  margin-bottom: 20px;
+/* Hide the ugly default list header if you want a cleaner look */
+div[class*="TaskListHeader"] { 
+  background-color: transparent !important;
+  color: #64748b !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  letter-spacing: 0.05em !important;
 }
 
-.theme-toggle-btn {
-  padding: 8px 15px;
-  cursor: pointer;
-  border-radius: 20px;
-  border: none;
-  background-color: #007bff;
-  color: white;
-  font-weight: bold;
+/* Dark mode compatibility for the list side */
+.dark div[class*="TaskListHeader"] {
+  background-color: #1e293b !important;
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
 }
 
-/* Content ko center me rakhne ke liye */
-.main-content {
-  padding: 0 30px;
-}
-
-.outerDiv {
-  padding: 0 30px;
-  margin-top: 20px;
-}
-
-/* List ki bullet points hatane ke liye */
-ul {
-  list-style: none;
-  padding: 0;
-}
-
-li {
-  margin-bottom: 10px;
-  font-size: 18px;
-  cursor: pointer;
-}
-
-.complete {
-  text-decoration: line-through;
-  color: gray;
-}
+.dark div[class*="TaskListTable"] {
+  color: #e2e8f0 !important;
+} 
